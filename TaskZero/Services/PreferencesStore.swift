@@ -8,10 +8,12 @@ final class PreferencesStore: ObservableObject {
     @Published private(set) var exclusions: [ExclusionRule]
     @Published private(set) var history: [CleanupResult]
     @Published private(set) var launchAtLoginError: String?
+    @Published private(set) var systemAppearance: AppearanceMode
 
     private let defaults: UserDefaults
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
+    private var appearanceObservation: NSKeyValueObservation?
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -31,6 +33,14 @@ final class PreferencesStore: ObservableObject {
             history = storedHistory
         } else {
             history = []
+        }
+
+        systemAppearance = Self.mode(for: NSApp.effectiveAppearance)
+        appearanceObservation = NSApp.observe(\.effectiveAppearance, options: [.new]) { [weak self] app, _ in
+            let updatedMode = Self.mode(for: app.effectiveAppearance)
+            Task { @MainActor [weak self] in
+                self?.systemAppearance = updatedMode
+            }
         }
     }
 
@@ -120,6 +130,10 @@ final class PreferencesStore: ObservableObject {
         case .dark:
             app.appearance = NSAppearance(named: .darkAqua)
         }
+    }
+
+    private static func mode(for appearance: NSAppearance) -> AppearanceMode {
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? .dark : .light
     }
 }
 

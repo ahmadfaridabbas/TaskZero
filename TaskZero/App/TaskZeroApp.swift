@@ -51,7 +51,7 @@ struct TaskZeroApp: App {
     private var preferredColorScheme: ColorScheme? {
         switch preferences.configuration.appearance {
         case .system:
-            return nil
+            return preferences.systemAppearance == .dark ? .dark : .light
         case .light:
             return .light
         case .dark:
