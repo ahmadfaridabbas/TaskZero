@@ -78,6 +78,17 @@ struct MenuBarView: View {
             .help("Refresh process list")
             .accessibilityLabel("Refresh process list")
             .disabled(viewModel.isRefreshing || viewModel.isCleaning)
+            Button {
+                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 13, weight: .semibold))
+                    .frame(width: 30, height: 30)
+                    .background(TaskZeroPalette.surface, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .help("Open TaskZero Settings")
+            .accessibilityLabel("Open TaskZero Settings")
         }
     }
 
