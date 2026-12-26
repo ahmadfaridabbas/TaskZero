@@ -20,7 +20,7 @@ struct AboutView: View {
             Text(TaskZeroConstants.tagline)
                 .foregroundStyle(TaskZeroPalette.secondaryText)
             VStack(spacing: 5) {
-                Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.2.4") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "7"))")
+                Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.2.5") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "8"))")
                 Text(TaskZeroConstants.minimumSystemVersion)
                 Text("Local-first process safety utility")
                 Text("Released under the MIT License")

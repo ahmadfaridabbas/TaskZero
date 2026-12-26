@@ -82,7 +82,7 @@ struct MenuBarView: View {
             .accessibilityLabel("Refresh process list")
             .disabled(viewModel.isRefreshing || viewModel.isCleaning)
             Button {
-                openWindow(id: "settings-window")
+                showSettings()
             } label: {
                 Image(systemName: "gearshape")
                     .font(.system(size: 13, weight: .semibold))
@@ -219,6 +219,14 @@ struct MenuBarView: View {
         case .dark: return .light
         case .light: return .dark
         case .system: return colorScheme == .dark ? .light : .dark
+        }
+    }
+
+    private func showSettings() {
+        openWindow(id: "settings-window")
+        NSApp.activate(ignoringOtherApps: true)
+        DispatchQueue.main.async {
+            NSApp.windows.first(where: { $0.title == "TaskZero Settings" })?.makeKeyAndOrderFront(nil)
         }
     }
 
