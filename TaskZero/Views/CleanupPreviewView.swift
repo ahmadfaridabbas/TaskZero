@@ -236,6 +236,9 @@ private struct CleanupCandidateRow: View {
             .padding(.vertical, 3)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("\(process.displayName), process \(process.pidLabel)")
+        .accessibilityValue(isSelected ? "Selected for cleanup" : "Not selected")
+        .accessibilityHint("Double-click to \(isSelected ? "remove from" : "add to") the cleanup selection")
     }
 }
 

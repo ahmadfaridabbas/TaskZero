@@ -3,24 +3,26 @@ import SwiftUI
 import AppKit
 
 enum TaskZeroPalette {
-    // Neutral graphite palette, adapted to the selected macOS appearance.
-    static let ink = adaptive(light: 0x202327, dark: 0xF1F2F3)
-    static let deepBrown = adaptive(light: 0xFFFFFF, dark: 0x202327)
-    static let cocoa = adaptive(light: 0xE7E9EB, dark: 0x2B2F34)
-    static let warmTaupe = adaptive(light: 0x434A52, dark: 0xC7CDD3)
-    static let cream = adaptive(light: 0x202327, dark: 0xF1F2F3)
+    // Quiet monochrome surfaces keep the process data legible without competing
+    // with status colors. The dark appearance uses near-black layers and clean
+    // white accents; light mode stays paper-white rather than tinted gray.
+    static let ink = adaptive(light: 0x111315, dark: 0xF7F8F9)
+    static let deepBrown = adaptive(light: 0xF5F6F7, dark: 0x101214)
+    static let cocoa = adaptive(light: 0xE9EBED, dark: 0x1B1E21)
+    static let warmTaupe = adaptive(light: 0x454A50, dark: 0xD7DADD)
+    static let cream = adaptive(light: 0x17191B, dark: 0xF7F8F9)
 
-    static let canvas = adaptive(light: 0xF3F4F5, dark: 0x151719)
-    static let surface = adaptive(light: 0xFFFFFF, dark: 0x202327)
-    static let primaryText = adaptive(light: 0x202327, dark: 0xF1F2F3)
-    static let secondaryText = adaptive(light: 0x62686E, dark: 0xA6ABB0)
-    static let mutedText = adaptive(light: 0x858B91, dark: 0x777D83)
-    static let accent = adaptive(light: 0x41474D, dark: 0xC7CDD3)
-    static let accentHighlight = adaptive(light: 0x343A40, dark: 0xE0E3E6)
+    static let canvas = adaptive(light: 0xFFFFFF, dark: 0x0B0D0F)
+    static let surface = adaptive(light: 0xF7F8F9, dark: 0x15181B)
+    static let primaryText = adaptive(light: 0x17191B, dark: 0xF7F8F9)
+    static let secondaryText = adaptive(light: 0x5F656B, dark: 0xA9AFB5)
+    static let mutedText = adaptive(light: 0x777E84, dark: 0x777E84)
+    static let accent = adaptive(light: 0x30353A, dark: 0xE4E7E9)
+    static let accentHighlight = adaptive(light: 0x202428, dark: 0xFFFFFF)
     static let success = adaptive(light: 0x287B58, dark: 0x45C77A)
     static let warning = adaptive(light: 0x8A6F46, dark: 0xD0B78F)
     static let failure = adaptive(light: 0x914F4F, dark: 0xD69A9A)
-    static let separator = adaptive(light: 0xD7DADD, dark: 0x3B4045)
+    static let separator = adaptive(light: 0xE2E5E7, dark: 0x2A2F34)
 
     private static func adaptive(light: UInt32, dark: UInt32) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in

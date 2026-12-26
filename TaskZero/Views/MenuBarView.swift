@@ -129,7 +129,7 @@ struct MenuBarView: View {
                     Image(systemName: "sparkles")
                     Text("Review & Clean")
                     Spacer()
-                    Text("\(viewModel.eligibleCount) ready")
+                    Text("\(viewModel.selectedPIDs.count) selected")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(TaskZeroPalette.canvas)
                 }
@@ -138,7 +138,7 @@ struct MenuBarView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(viewModel.isCleaning || viewModel.isPreparingPreview || viewModel.eligibleCount == 0)
+            .disabled(viewModel.isCleaning || viewModel.isPreparingPreview || viewModel.selectedPIDs.isEmpty)
 
             HStack(spacing: 9) {
                 Button {
