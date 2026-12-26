@@ -31,9 +31,9 @@ struct SettingsView: View {
                     .padding(.horizontal, 9).padding(.vertical, 6)
                     .background(TaskZeroPalette.accent.opacity(0.12), in: Capsule())
             }
-            .padding(.horizontal, 18)
-            .padding(.top, 15)
-            .padding(.bottom, 5)
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
+            .padding(.bottom, 2)
 
             TabView {
                 generalTab
@@ -48,7 +48,7 @@ struct SettingsView: View {
                     .tabItem { Label("About", systemImage: "info.circle") }
             }
         }
-        .frame(width: 680, height: 510)
+        .frame(width: 560, height: 460)
         .background(TaskZeroPalette.canvas)
         .foregroundStyle(TaskZeroPalette.primaryText)
         .tint(TaskZeroPalette.accent)
@@ -142,7 +142,7 @@ struct SettingsView: View {
     }
 
     private var exclusionsTab: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             Label {
                 Text("Excluded software is always skipped during cleanup. Use this for VPNs, security tools, sync clients, audio services, and virtualization software.")
                     .font(.caption)
@@ -150,7 +150,7 @@ struct SettingsView: View {
             } icon: {
                 Image(systemName: "eye.slash.fill").foregroundStyle(TaskZeroPalette.cream)
             }
-            .padding(12)
+            .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(TaskZeroPalette.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(TaskZeroPalette.separator, lineWidth: 1))
@@ -202,7 +202,7 @@ struct SettingsView: View {
                 .background(TaskZeroPalette.canvas)
             }
         }
-        .padding(14)
+        .padding(12)
     }
 
     private var appearanceTab: some View {
