@@ -48,7 +48,7 @@ struct SettingsView: View {
                     .tabItem { Label("About", systemImage: "info.circle") }
             }
         }
-        .frame(width: 560, height: 460)
+        .frame(width: 620, height: 500)
         .background(TaskZeroPalette.canvas)
         .foregroundStyle(TaskZeroPalette.primaryText)
         .tint(TaskZeroPalette.accent)
