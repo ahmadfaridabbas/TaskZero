@@ -40,12 +40,16 @@ struct TaskZeroApp: App {
                 .environmentObject(preferences)
                 .preferredColorScheme(preferredColorScheme)
         }
+        .defaultSize(width: 560, height: 460)
+        .windowResizability(.contentSize)
 
         Settings {
             SettingsView()
                 .environmentObject(preferences)
                 .preferredColorScheme(preferredColorScheme)
         }
+        .defaultSize(width: 560, height: 460)
+        .windowResizability(.contentSize)
     }
 
     private var preferredColorScheme: ColorScheme? {
