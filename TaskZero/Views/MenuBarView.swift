@@ -79,7 +79,7 @@ struct MenuBarView: View {
             .accessibilityLabel("Refresh process list")
             .disabled(viewModel.isRefreshing || viewModel.isCleaning)
             Button {
-                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+                openWindow(id: "settings-window")
             } label: {
                 Image(systemName: "gearshape")
                     .font(.system(size: 13, weight: .semibold))

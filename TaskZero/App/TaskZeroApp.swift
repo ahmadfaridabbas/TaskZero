@@ -35,6 +35,12 @@ struct TaskZeroApp: App {
                 .preferredColorScheme(preferredColorScheme)
         }
 
+        Window("TaskZero Settings", id: "settings-window") {
+            SettingsView()
+                .environmentObject(preferences)
+                .preferredColorScheme(preferredColorScheme)
+        }
+
         Settings {
             SettingsView()
                 .environmentObject(preferences)
