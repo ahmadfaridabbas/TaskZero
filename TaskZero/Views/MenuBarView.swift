@@ -25,7 +25,10 @@ struct MenuBarView: View {
         .background(TaskZeroPalette.canvas)
         .foregroundStyle(TaskZeroPalette.primaryText)
         .tint(TaskZeroPalette.accentHighlight)
-        .task { await viewModel.refresh() }
+        .task {
+            preferences.observeSystemAppearance()
+            await viewModel.refresh()
+        }
         .sheet(isPresented: $showingPreview) {
             CleanupPreviewView {
                 showingPreview = false

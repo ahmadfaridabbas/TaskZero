@@ -52,6 +52,7 @@ struct SettingsView: View {
         .background(TaskZeroPalette.canvas)
         .foregroundStyle(TaskZeroPalette.primaryText)
         .tint(TaskZeroPalette.accent)
+        .onAppear { preferences.observeSystemAppearance() }
     }
 
     private var generalTab: some View {

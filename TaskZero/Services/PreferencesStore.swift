@@ -35,8 +35,14 @@ final class PreferencesStore: ObservableObject {
             history = []
         }
 
-        systemAppearance = Self.mode(for: NSApp.effectiveAppearance)
-        appearanceObservation = NSApp.observe(\.effectiveAppearance, options: [.new]) { [weak self] app, _ in
+        systemAppearance = .light
+    }
+
+    func observeSystemAppearance() {
+        guard appearanceObservation == nil else { return }
+        guard let app = NSApp else { return }
+        systemAppearance = Self.mode(for: app.effectiveAppearance)
+        appearanceObservation = app.observe(\.effectiveAppearance, options: [.new]) { [weak self] app, _ in
             let updatedMode = Self.mode(for: app.effectiveAppearance)
             Task { @MainActor [weak self] in
                 self?.systemAppearance = updatedMode
@@ -119,6 +125,9 @@ final class PreferencesStore: ObservableObject {
 
     private func applyAppearance() {
         Self.apply(configuration.appearance, to: NSApp)
+        if configuration.appearance == .system {
+            systemAppearance = Self.mode(for: NSApp.effectiveAppearance)
+        }
     }
 
     private static func apply(_ appearance: AppearanceMode, to app: NSApplication) {
